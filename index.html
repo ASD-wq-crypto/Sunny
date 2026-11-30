@@ -278,7 +278,7 @@ function render(){
   const list=P.filter(p=>(cur==="all"||p.c===cur)&&(!t||p.n.toLowerCase().includes(t)));
   count.textContent=`共 ${list.length} 件`;
   grid.innerHTML=list.length?list.map((p,i)=>`<article class="card"><div class="ph" data-i="${P.indexOf(p)}">${art(p.k,p.c)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}</div><div class="bd"><span class="meta">${esc(catOf(p.c).n)}${p.sold?` ・ 已售 ${p.sold}`:""}</span><h3>${esc(p.n)}</h3><div class="row"><span class="price"><small>NT$</small>${p.p}</span><a class="btn" href="${url(p.id)}" target="_blank" rel="noopener">前往下單</a></div></div></article>`).join(""):`<div class="empty">找不到符合的商品，換個關鍵字試試。</div>`;
-  grid.querySelectorAll(".ph").forEach(ph=>{const p=P[+ph.dataset.i];const im=new Image();im.alt=p.n;im.loading="lazy";im.referrerPolicy="no-referrer";im.onload=()=>{const s=ph.querySelector("svg");if(s)s.replaceWith(im)};im.src=IMG+p.img});
+  grid.querySelectorAll(".ph").forEach(ph=>{const p=P[+ph.dataset.i];const im=new Image();im.alt=p.n;im.decoding="async";im.referrerPolicy="no-referrer";im.onload=()=>{const s=ph.querySelector("svg");if(s)s.replaceWith(im)};im.src=IMG+p.img});
   tabs.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cur));
 }
 function pick(c){cur=c;render()}
