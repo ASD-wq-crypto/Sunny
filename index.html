@@ -61,6 +61,10 @@ nav .links a:hover{color:var(--red)}
 .scene svg{position:absolute;inset:0;width:100%;height:100%}
 .wristband{background:var(--pink);color:#2a1f2e;font:700 14px "Zen Maru Gothic",sans-serif;padding:10px max(5vw,16px);display:flex;gap:32px;overflow:hidden;white-space:nowrap;border-block:2px solid var(--line)}
 .wristband span{flex:none}
+.promo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 18px;padding:14px max(5vw,16px);background:var(--ink);color:var(--bg);font-size:16px;text-align:center}
+.promo b{font-family:"Zen Maru Gothic",sans-serif;font-size:18px}
+.promo span{background:var(--pink);color:#2a1f2e;border-radius:999px;padding:2px 12px;font-weight:700;white-space:nowrap}
+.promo a{color:var(--pink);font-weight:700}
 h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 6px;font-weight:900}
 .sub{color:var(--soft);margin:0 0 20px}
 .tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
@@ -170,9 +174,11 @@ footer small{opacity:.75}
 
 <div class="wristband" aria-hidden="true"><span>病嬌研究室 ✚ 水色病棟 ✚ 哥德暗黑 ✚ 地蕾軟妹 ✚ 情緒樣本</span><span>現貨＋預購 ✚ 超商取貨 ✚ 用心包裝</span><span>病嬌研究室 ✚ 水色病棟 ✚ 哥德暗黑 ✚ 地蕾軟妹</span></div>
 
+<div class="promo"><b>官網下單・7-ELEVEN 取貨付款</b><span>滿 NT$199 免運</span><span>滿 NT$399 送封口貼一張</span><a href="https://myship.7-11.com.tw/general/detail/GM2611300476389" target="_blank" rel="noopener">前往官網賣場</a></div>
+
 <section class="band" id="shop"><div class="wrap">
   <h2>今日處方</h2>
-  <p class="sub">點「前往下單」會到蝦皮賣場結帳，享蝦皮購物保障。</p>
+  <p class="sub">標「官網下單」的商品在 7-ELEVEN 賣貨便結帳，滿 199 免運；其他商品到蝦皮購買。</p>
   <div class="tabs" id="tabs" role="toolbar" aria-label="商品分類"></div>
   <div class="tools"><input id="q" type="search" placeholder="搜尋：髮夾、血袋、貼紙…" aria-label="搜尋商品"><span class="count" id="count"></span></div>
   <div class="grid" id="grid"></div>
@@ -188,9 +194,9 @@ footer small{opacity:.75}
   <h2>訂購方式</h2>
   <p class="sub">三個步驟就能把可愛帶回家。</p>
   <ol class="steps">
-    <li><b>挑選商品</b>在今日處方裡找到喜歡的小物，按「前往下單」。</li>
-    <li><b>蝦皮結帳</b>在蝦皮賣場選規格、數量，可用蝦皮優惠券與免運。</li>
-    <li><b>超商取貨</b>現貨約 1–3 個工作天出貨，預購商品依商品頁標示時間。</li>
+    <li><b>挑選商品</b>在今日處方裡找到喜歡的小物，按「官網下單」或「蝦皮購買」。</li>
+    <li><b>選規格結帳</b>官網商品在 7-ELEVEN 賣貨便結帳，滿 NT$199 免運、滿 NT$399 送封口貼；蝦皮商品照蝦皮流程結帳。</li>
+    <li><b>超商取貨</b>現貨約 1–3 個工作天出貨；標【預購】的商品依商品說明的時間出貨。到 7-ELEVEN 取貨付款。</li>
   </ol>
 </div></section>
 
@@ -225,14 +231,14 @@ const CATS=[
  {id:"emo",n:"情緒樣本",d:"情緒貼紙、膠囊、藥盒",c:"#e0245e"}
 ];
 const P=[
- ["病院風格 擬真封口貼",10,"lab","sticker","27673287027","tw-11134207-7rasm-m4wlsml01nauf9",107,"熱銷"],
+ ["病院風格 擬真封口貼",10,"lab","sticker","27673287027","tw-11134207-7rasm-m4wlsml01nauf9",107,"熱銷",1],
  ["粉紅醫療系封口貼 卡頭標籤",10,"lab","sticker","29729713967","tw-11134207-7rbkb-m7davtdcub1tc0",45,""],
- ["水色藥丸髮夾 BJD 娃娃可用",50,"water","pill","29423315752","tw-11134207-7rasa-m4x102rzho5y53",50,"熱銷"],
- ["紅色血袋掛件 藥瓶鑰匙扣",225,"goth","bag","29724170452","tw-11134207-7rasm-m5a9m3v4b5fa17",0,"本月熱銷"],
+ ["水色藥丸髮夾 BJD 娃娃可用",50,"water","pill","29423315752","tw-11134207-7rasa-m4x102rzho5y53",50,"熱銷",1],
+ ["【預購】紅色血袋掛件 鑰匙扣",225,"goth","bag","29724170452","tw-11134207-7rasm-m5a9m3v4b5fa17",0,"預購",1],
  ["仿真血袋吊飾 售完不補",250,"goth","bag","28874170217","tw-11134207-7rasl-m5a8ujaysw5pdb",0,"售完不補"],
  ["迷你血袋點滴吊瓶鑰匙圈",299,"lab","drip","57714475582","tw-11134207-820lf-mqxb0n2xhn2c50",0,"本月熱銷"],
  ["【缺氧】氧氣面罩 水色系",299,"water","mask","57408205155","tw-11134207-820l5-mlhusy6rxtsfaa",0,"本月熱銷"],
- ["醫院主題打包套組 粉藍兩色",280,"lab","box","50355864296","tw-11134207-820lb-mkcp58xli61008",0,""],
+ ["醫院主題打包套組 粉藍兩色",280,"lab","box","50355864296","tw-11134207-820lb-mkcp58xli61008",0,"",1],
  ["醫療系 DIY 隨機材料包",118,"lab","box","40079727077","tw-11134207-820l7-mmjzuaylkydkcb",1,""],
  ["膠囊娃娃髮夾 療癒毛絨",59,"lab","pill","29174020285","tw-11134207-820l4-mkz8rf37p9mof6",5,""],
  ["不要歧視異食癖 壓克力滑片",180,"lab","sticker","28532247218","tw-11134207-7rbk0-m891t1keqsg505",0,""],
@@ -248,11 +254,11 @@ const P=[
  ["地蕾系 水色兔子毛絨瀏海夾",205,"soft","heart","53650330855","tw-11134207-81ztk-mgekky8y3dai8a",0,""],
  ["【隨心配】地蕾系材料包",278,"soft","box","26573955131","tw-11134207-7rasf-m57571kaa0ap66",8,""],
  ["芭蕾風蕾絲收納盒",399,"soft","box","46959880263","tw-11134207-820lh-mnre33qpm13ace",0,""],
- ["透明情緒貼紙 入眠劑標籤",258,"emo","sticker","28931874525","tw-11134207-7rbk8-m84szeo0003p35",6,""],
+ ["透明情緒貼紙 入眠劑標籤",258,"emo","sticker","28931874525","tw-11134207-7rbk8-m84szeo0003p35",6,"",1],
  ["情緒拼貼貼紙本套組",60,"emo","sticker","41930072509","tw-11134207-820lh-mn2iheqofo5d7f",1,""],
  ["醫療系分格藥盒 粉藍設計",169,"emo","pill","54251379715","tw-11134207-820lg-mm4c5oi8rp4x93",0,""],
  ["100 顆透明膠囊空殼 情書膠囊",399,"emo","pill","54121430037","tw-11134201-820l6-mvdxrysbmwav9f",0,"新上架"]
-].map(a=>({n:a[0],p:a[1],c:a[2],k:a[3],id:a[4],img:a[5],sold:a[6],tag:a[7]}));
+].map(a=>({n:a[0],p:a[1],c:a[2],k:a[3],id:a[4],img:a[5],sold:a[6],tag:a[7],m:!!a[8]}));
 
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
 const catOf=id=>CATS.find(c=>c.id===id)||CATS[1];
@@ -268,7 +274,8 @@ const ICON={
  box:c=>`<rect x="44" y="76" width="112" height="86" rx="8" fill="${c}" ${S}/><rect x="36" y="62" width="128" height="26" rx="6" fill="#fff" ${S}/><path d="M100 62v100" stroke="#e0245e" stroke-width="10"/><path d="M100 60c-10-24-36-22-30-6 4 8 20 8 30 6 10 2 26 2 30-6 6-16-20-18-30 6z" fill="#e0245e" ${S}/>`
 };
 const art=(k,cat)=>{const c=catOf(cat);const fg=c.id==="goth"?"#3b2f42":c.c;const bg=c.id==="goth"?"#d6cbe0":"#ffeef5";return `<svg viewBox="0 0 200 200" role="img" aria-label=""><rect width="200" height="200" fill="${bg}"/>${(ICON[k]||ICON.heart)(fg)}</svg>`};
-const url=id=>"https://shopee.tw/product/199600586/"+id;
+const MY="https://myship.7-11.com.tw/general/detail/GM2611300476389";
+const url=p=>p.m?MY:"https://shopee.tw/product/199600586/"+p.id;
 
 const grid=document.getElementById("grid"),q=document.getElementById("q"),tabs=document.getElementById("tabs"),count=document.getElementById("count");
 let cur="all";
@@ -277,7 +284,7 @@ function render(){
   const t=q.value.trim().toLowerCase();
   const list=P.filter(p=>(cur==="all"||p.c===cur)&&(!t||p.n.toLowerCase().includes(t)));
   count.textContent=`共 ${list.length} 件`;
-  grid.innerHTML=list.length?list.map((p,i)=>`<article class="card"><div class="ph" data-i="${P.indexOf(p)}">${art(p.k,p.c)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}</div><div class="bd"><span class="meta">${esc(catOf(p.c).n)}${p.sold?` ・ 已售 ${p.sold}`:""}</span><h3>${esc(p.n)}</h3><div class="row"><span class="price"><small>NT$</small>${p.p}</span><a class="btn" href="${url(p.id)}" target="_blank" rel="noopener">前往下單</a></div></div></article>`).join(""):`<div class="empty">找不到符合的商品，換個關鍵字試試。</div>`;
+  grid.innerHTML=list.length?list.map((p,i)=>`<article class="card"><div class="ph" data-i="${P.indexOf(p)}">${art(p.k,p.c)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}</div><div class="bd"><span class="meta">${esc(catOf(p.c).n)}${p.sold?` ・ 已售 ${p.sold}`:""}</span><h3>${esc(p.n)}</h3><div class="row"><span class="price"><small>NT$</small>${p.p}</span><a class="btn${p.m?"":" ghost"}" href="${url(p)}" target="_blank" rel="noopener">${p.m?"官網下單":"蝦皮購買"}</a></div></div></article>`).join(""):`<div class="empty">找不到符合的商品，換個關鍵字試試。</div>`;
   grid.querySelectorAll(".ph").forEach(ph=>{const p=P[+ph.dataset.i];const im=new Image();im.alt=p.n;im.decoding="async";im.referrerPolicy="no-referrer";im.onload=()=>{const s=ph.querySelector("svg");if(s)s.replaceWith(im)};im.src=IMG+p.img});
   tabs.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cur));
 }
