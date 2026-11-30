@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>病嬌研究室</title>
+<meta name="description" content="病嬌研究室｜醫療系、水色病棟、哥德暗黑、地蕾軟妹的原創次文化小物。封口貼、血袋掛件、膠囊髮夾、情緒貼紙。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a shop front, sweet but slightly unsettling
+   IDEA a hospital pharmacy counter: prescription labels, wristbands, medicine bags
+   PICTURE a big pink IV bag dripping into a heart, capsules falling, on a 水色 ward wall
+   COLOUR ward aqua ground, candy pink lead, ink black, blood red as the sharp accent
+   TYPE Zen Maru Gothic (round, sweet) + Noto Sans TC
+   LAYOUT laptop: label-card title over the full-width IV scene; phone: title, scene, tabs, grid */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff7fb,#17111d);
+--ink:light-dark(#2a1f2e,#f7e9f1);
+--soft:light-dark(#6d5a6e,#bfa9bb);
+--pink:light-dark(#ff8fbd,#ff7fb2);
+--pinkbg:light-dark(#ffe1ee,#3a2333);
+--aqua:light-dark(#a9e2f7,#1f3a4c);
+--aqua2:light-dark(#d9f3fc,#192b38);
+--red:#e0245e;
+--card:light-dark(#ffffff,#221a29);
+--line:light-dark(#2a1f2e,#f7e9f1)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.brand{font-family:"Zen Maru Gothic","Noto Sans TC",sans-serif;letter-spacing:-.01em}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:2px dashed var(--pink)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;padding:12px max(5vw,16px)}
+.brand{font-weight:900;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:8px}
+.brand svg{width:28px;height:28px}
+nav .links{display:flex;flex-wrap:wrap;gap:4px 16px;margin-left:auto;font-size:15px}
+nav .links a{text-decoration:none;padding:6px 0}
+nav .links a:hover{color:var(--red)}
+.hero{background:var(--aqua);position:relative;overflow:hidden;padding:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:end;gap:0 24px;padding:clamp(24px,4vw,56px) max(5vw,16px) 0}
+.label{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:22px 24px;margin-bottom:clamp(24px,4vw,56px);box-shadow:6px 6px 0 var(--pink);position:relative}
+.label .rx{display:flex;justify-content:space-between;gap:12px;font-size:13px;color:var(--soft);border-bottom:1px dashed var(--soft);padding-bottom:8px;margin-bottom:12px}
+.label h1{font-size:clamp(36px,5.4vw,56px);line-height:1.05;margin:0 0 10px;font-weight:900;text-wrap:balance}
+.label p{margin:0 0 16px;max-width:30em}
+.dose{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 18px;padding:0;list-style:none}
+.dose li{background:var(--pinkbg);border-radius:10px;padding:8px 10px;font-size:13px;color:var(--soft)}
+.dose b{display:block;font:900 22px/1.2 "Zen Maru Gothic",sans-serif;color:var(--ink);white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:999px;background:var(--ink);color:var(--bg);font-weight:700;text-decoration:none;border:2px solid var(--ink);cursor:pointer;font:700 15px "Noto Sans TC",sans-serif}
+.btn:hover{background:var(--red);border-color:var(--red);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.scene{align-self:stretch;min-height:380px;position:relative}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.wristband{background:var(--pink);color:#2a1f2e;font:700 14px "Zen Maru Gothic",sans-serif;padding:10px max(5vw,16px);display:flex;gap:32px;overflow:hidden;white-space:nowrap;border-block:2px solid var(--line)}
+.wristband span{flex:none}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;margin:0 0 6px;font-weight:900}
+.sub{color:var(--soft);margin:0 0 20px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:16px;scrollbar-width:thin}
+.tab{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);font:700 15px "Noto Sans TC",sans-serif;cursor:pointer}
+.tab[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.tab:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.tools input{font:16px "Noto Sans TC",sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:min(100%,320px)}
+.count{font-size:14px;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:1;position:relative;background:var(--pinkbg)}
+.card .ph img,.card .ph svg{width:100%;height:100%;object-fit:cover}
+.tag{position:absolute;left:10px;top:10px;background:var(--red);color:#fff;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px}
+.card .bd{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:16px;line-height:1.35;margin:0;font-weight:700}
+.meta{font-size:13px;color:var(--soft)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:6px}
+.price{font:900 22px "Zen Maru Gothic",sans-serif;white-space:nowrap}
+.price small{font-size:14px}
+.card .btn{min-height:40px;padding:0 14px;font-size:14px}
+.empty{padding:40px;text-align:center;color:var(--soft);border:2px dashed var(--soft);border-radius:14px}
+.wards{background:var(--pinkbg)}
+.wardgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.ward{border:2px solid var(--line);border-radius:14px;padding:18px;background:var(--card);text-align:left;cursor:pointer;color:var(--ink);font:inherit}
+.ward:hover{box-shadow:4px 4px 0 var(--pink)}
+.ward b{display:block;font:900 20px "Zen Maru Gothic",sans-serif;margin:8px 0 4px}
+.ward span{font-size:14px;color:var(--soft)}
+.ward i{display:block;height:10px;border-radius:5px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;counter-reset:s;padding:0;list-style:none}
+.steps li{border:2px solid var(--line);border-radius:14px;padding:18px;background:var(--aqua2)}
+.steps li::before{counter-increment:s;content:"第 " counter(s) " 步";display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;padding:2px 12px;border-radius:999px;margin-bottom:8px}
+.steps b{display:block;font:900 19px "Zen Maru Gothic",sans-serif;margin-bottom:4px}
+.about{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.about p{max-width:36em}
+.chart{border:2px solid var(--line);border-radius:14px;padding:18px;background:var(--card)}
+.chart h3{margin:0 0 12px;font-size:18px}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px;margin:8px 0}
+.bar div{height:14px;border-radius:7px;background:var(--pinkbg);overflow:hidden}
+.bar div i{display:block;height:100%;background:var(--pink)}
+.bar em{font-style:normal;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+footer{background:var(--ink);color:var(--bg)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;align-items:center}
+footer .btn{background:var(--pink);color:#2a1f2e;border-color:var(--pink)}
+footer small{opacity:.75}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.scene{min-height:300px;order:-1}.label{margin-bottom:24px}.about{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.steps{grid-template-columns:minmax(0,1fr)}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card .row{flex-direction:column;align-items:stretch}.card .btn{width:100%}.card h3{font-size:15px}nav .links{margin-left:0}}
+@media(prefers-reduced-motion:no-preference){.drop{animation:drip 2.4s ease-in infinite}@keyframes drip{0%{transform:translateY(0);opacity:0}15%{opacity:1}80%{opacity:1}100%{transform:translateY(64px);opacity:0}}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2" y="10" width="28" height="12" rx="6" fill="#ff8fbd" stroke="currentColor" stroke-width="2"/><path d="M16 10v12" stroke="currentColor" stroke-width="2"/><rect x="16" y="11" width="13" height="10" rx="5" fill="#a9e2f7"/></svg>病嬌研究室</a>
+  <div class="links"><a href="#shop">全部商品</a><a href="#wards">分類病棟</a><a href="#order">訂購方式</a><a href="#about">關於我們</a><a href="https://www.instagram.com/wuminzhu2/" target="_blank" rel="noopener">Instagram</a></div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="label">
+    <div class="rx"><span>處方箋 No.199600586</span><span>開立單位：病嬌研究室</span></div>
+    <h1>給可愛成癮的你，一帖甜甜的藥</h1>
+    <p>醫療系、水色病棟、哥德暗黑、地蕾軟妹。原創封口貼、血袋掛件、膠囊髮夾、情緒貼紙，一件一件親手挑選、包裝出貨。</p>
+    <ul class="dose">
+      <li><b>4.9 ★</b>蝦皮賣場評價</li>
+      <li><b>461 則</b>買家評價</li>
+      <li><b>7 年</b>開店至今</li>
+    </ul>
+    <div class="btns"><a class="btn" href="#shop">開始看診</a><a class="btn ghost" href="https://shopee.tw/shop/199600586" target="_blank" rel="noopener">蝦皮賣場</a></div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg viewBox="0 0 520 420" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="bagg" x1="0" x2="1"><stop offset="0" stop-color="#ffc2dc"/><stop offset="1" stop-color="#ff8fbd"/></linearGradient>
+        <linearGradient id="liq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6fa6"/><stop offset="1" stop-color="#e0245e"/></linearGradient>
+        <g id="cap"><rect x="-22" y="-9" width="44" height="18" rx="9" fill="#fff" stroke="#2a1f2e" stroke-width="2.5"/><path d="M0 -9h13a9 9 0 0 1 0 18H0z" fill="#ff8fbd" stroke="#2a1f2e" stroke-width="2.5"/><rect x="-16" y="-5" width="10" height="3" rx="1.5" fill="#fff" opacity=".8"/></g>
+        <g id="cap2"><rect x="-22" y="-9" width="44" height="18" rx="9" fill="#fff" stroke="#2a1f2e" stroke-width="2.5"/><path d="M0 -9h13a9 9 0 0 1 0 18H0z" fill="#7fd0f0" stroke="#2a1f2e" stroke-width="2.5"/></g>
+      </defs>
+      <rect x="-40" y="380" width="600" height="60" fill="#ffffff" opacity=".35"/>
+      <g stroke="#2a1f2e" stroke-width="5" stroke-linecap="round" fill="none"><path d="M360 18v380"/><path d="M300 30h120"/><path d="M320 398h80"/></g>
+      <path d="M300 30v20M420 30v18" stroke="#2a1f2e" stroke-width="4"/>
+      <g transform="translate(240 50)">
+        <path d="M0 0h120a14 14 0 0 1 14 14v150c0 26-22 44-48 44H48C22 208 0 190 0 164V14A14 14 0 0 1 14 0z" transform="translate(-6 0)" fill="url(#bagg)" stroke="#2a1f2e" stroke-width="4"/>
+        <path d="M2 96h124v64c0 24-20 40-44 40H46C22 200 2 184 2 160z" fill="url(#liq)" opacity=".9"/>
+        <path d="M14 14v150" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+        <rect x="26" y="30" width="80" height="54" rx="8" fill="#fff" stroke="#2a1f2e" stroke-width="3"/>
+        <text x="66" y="54" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-weight="900" font-size="17" fill="#2a1f2e">病嬌</text>
+        <text x="66" y="75" text-anchor="middle" font-family="Zen Maru Gothic,sans-serif" font-weight="700" font-size="13" fill="#e0245e">LOVE 100ml</text>
+        <path d="M48 120c-8-10 6-18 12-8 6-10 20-2 12 8l-12 12z" fill="#fff" opacity=".9"/>
+      </g>
+      <path d="M304 258v26" stroke="#2a1f2e" stroke-width="10" stroke-linecap="round"/>
+      <path d="M304 284c0 60-20 70-80 70" stroke="#2a1f2e" stroke-width="3" fill="none"/>
+      <circle class="drop" cx="304" cy="294" r="5" fill="#e0245e"/>
+      <g transform="translate(150 340)">
+        <path d="M0 22C-40 -6 -30 -44 0 -24 30 -44 40 -6 0 22z" fill="#e0245e" stroke="#2a1f2e" stroke-width="4"/>
+        <path d="M-14 -22c-8 2-12 10-10 16" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>
+        <rect x="-34" y="-8" width="68" height="14" rx="4" fill="#fff" stroke="#2a1f2e" stroke-width="3" transform="rotate(-18)"/>
+        <path d="M-6 -6v10M-11 -1h10" stroke="#e0245e" stroke-width="3" transform="rotate(-18)"/>
+      </g>
+      <use href="#cap" transform="translate(80 120) rotate(-30)"/>
+      <use href="#cap2" transform="translate(150 210) rotate(25)"/>
+      <use href="#cap" transform="translate(60 280) rotate(70) scale(.8)"/>
+      <use href="#cap2" transform="translate(470 220) rotate(-50) scale(.9)"/>
+      <use href="#cap" transform="translate(450 340) rotate(15) scale(.75)"/>
+      <g fill="#fff" stroke="#2a1f2e" stroke-width="3"><path d="M190 90l4 10 10 4-10 4-4 10-4-10-10-4 10-4z"/><path d="M470 110l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></g>
+    </svg>
+  </div>
+</div></header>
+
+<div class="wristband" aria-hidden="true"><span>病嬌研究室 ✚ 水色病棟 ✚ 哥德暗黑 ✚ 地蕾軟妹 ✚ 情緒樣本</span><span>現貨＋預購 ✚ 超商取貨 ✚ 親手包裝</span><span>病嬌研究室 ✚ 水色病棟 ✚ 哥德暗黑 ✚ 地蕾軟妹</span></div>
+
+<section class="band" id="shop"><div class="wrap">
+  <h2>今日處方</h2>
+  <p class="sub">點「前往下單」會到蝦皮賣場結帳，享蝦皮購物保障。</p>
+  <div class="tabs" id="tabs" role="toolbar" aria-label="商品分類"></div>
+  <div class="tools"><input id="q" type="search" placeholder="搜尋：髮夾、血袋、貼紙…" aria-label="搜尋商品"><span class="count" id="count"></span></div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section class="band wards" id="wards"><div class="wrap">
+  <h2>分類病棟</h2>
+  <p class="sub">選一個病棟入住，看看那一區的全部小物。</p>
+  <div class="wardgrid" id="wardgrid"></div>
+</div></section>
+
+<section class="band" id="order"><div class="wrap">
+  <h2>訂購方式</h2>
+  <p class="sub">三個步驟就能把可愛帶回家。</p>
+  <ol class="steps">
+    <li><b>挑選商品</b>在今日處方裡找到喜歡的小物，按「前往下單」。</li>
+    <li><b>蝦皮結帳</b>在蝦皮賣場選規格、數量，可用蝦皮優惠券與免運。</li>
+    <li><b>超商取貨</b>現貨約 1–3 個工作天出貨，預購商品依商品頁標示時間。</li>
+  </ol>
+</div></section>
+
+<section class="band" id="about" style="background:var(--aqua2)"><div class="wrap about">
+  <div>
+    <h2>關於病嬌研究室</h2>
+    <p>從 7 年前開始在蝦皮擺攤，專做醫療系與次文化的可愛小物。封口貼、血袋掛件、膠囊髮夾大多是原創設計或手工製作，適合追星出卡、痛包、手帳和娃娃造型。</p>
+    <p>新品、預購和現貨補貨會先在 Instagram 公告。有客製、批量或合作需求，歡迎到 IG 私訊或蝦皮聊聊找我們。</p>
+    <div class="btns"><a class="btn" href="https://www.instagram.com/wuminzhu2/" target="_blank" rel="noopener">追蹤 IG @wuminzhu2</a></div>
+  </div>
+  <div class="chart">
+    <h3>賣得最多的是封口貼和髮夾</h3>
+    <div id="bars"></div>
+    <p class="meta" style="margin:8px 0 0">蝦皮商品頁顯示的累計售出件數</p>
+  </div>
+</div></section>
+
+<footer class="band"><div class="wrap">
+  <div><div class="brand">病嬌研究室</div><small>醫療系・水色病棟・哥德暗黑・地蕾軟妹</small></div>
+  <div class="btns"><a class="btn" href="https://www.instagram.com/wuminzhu2/" target="_blank" rel="noopener">IG @wuminzhu2</a><a class="btn" href="https://shopee.tw/shop/199600586" target="_blank" rel="noopener">到蝦皮賣場逛逛</a></div>
+</div></footer>
+
+<script>
+{
+const IMG="https://down-tw.img.susercontent.com/file/";
+const CATS=[
+ {id:"all",n:"全部"},
+ {id:"lab",n:"病嬌實驗室",d:"封口貼、材料包、打包套組",c:"#ff8fbd"},
+ {id:"water",n:"水色病棟",d:"水色藥丸、氧氣面罩、卡套",c:"#7fd0f0"},
+ {id:"goth",n:"哥德暗黑",d:"血袋掛件、骷髏、貓耳帽",c:"#2a1f2e"},
+ {id:"soft",n:"地蕾軟妹",d:"天使翅膀、蕾絲、毛絨髮夾",c:"#d9a6f0"},
+ {id:"emo",n:"情緒樣本",d:"情緒貼紙、膠囊、藥盒",c:"#e0245e"}
+];
+const P=[
+ ["病院風格 擬真手工封口貼",10,"lab","sticker","27673287027","tw-11134207-7rasm-m4wlsml01nauf9",107,"熱銷"],
+ ["粉紅醫療系封口貼 卡頭標籤",10,"lab","sticker","29729713967","tw-11134207-7rbkb-m7davtdcub1tc0",45,""],
+ ["水色藥丸髮夾 BJD 娃娃可用",50,"water","pill","29423315752","tw-11134207-7rasa-m4x102rzho5y53",50,"熱銷"],
+ ["紅色血袋掛件 藥瓶鑰匙扣",225,"goth","bag","29724170452","tw-11134207-7rasm-m5a9m3v4b5fa17",0,"本月熱銷"],
+ ["仿真血袋吊飾 售完不補",250,"goth","bag","28874170217","tw-11134207-7rasl-m5a8ujaysw5pdb",0,"售完不補"],
+ ["迷你血袋點滴吊瓶鑰匙圈",299,"lab","drip","57714475582","tw-11134207-820lf-mqxb0n2xhn2c50",0,"本月熱銷"],
+ ["【缺氧】手工氧氣面罩 水色系",299,"water","mask","57408205155","tw-11134207-820l5-mlhusy6rxtsfaa",0,"手工"],
+ ["醫院主題打包套組 粉藍兩色",280,"lab","box","50355864296","tw-11134207-820lb-mkcp58xli61008",0,""],
+ ["醫療系 DIY 隨機材料包",118,"lab","box","40079727077","tw-11134207-820l7-mmjzuaylkydkcb",1,""],
+ ["膠囊娃娃髮夾 療癒毛絨",59,"lab","pill","29174020285","tw-11134207-820l4-mkz8rf37p9mof6",5,""],
+ ["不要歧視異食癖 壓克力滑片",180,"lab","sticker","28532247218","tw-11134207-7rbk0-m891t1keqsg505",0,"原創"],
+ ["速效救心藥 流沙小卡卡套",299,"water","drip","54765325210","tw-11134207-820le-mrf8m2049mv60b",0,""],
+ ["翅膀水色手環 地蕾系",150,"water","heart","26279742310","tw-11134207-7rbkc-m7dhcgnqp7zc1f",0,""],
+ ["哭泣小貓 毛絨掛件胸針",41,"water","heart","42958538795","tw-11134207-7ra0t-mc7ecmxedlii6d",0,""],
+ ["黑心封印膠囊 愛心毛絨髮夾",299,"goth","heart","52657747226","tw-11134207-820l4-mma50pb50cg84d",2,""],
+ ["手作小骷髏系列 髮夾髮圈",299,"goth","heart","40529489650","tw-11134207-820lh-mm8z72emobup74",0,"手作"],
+ ["甜酷哥德兔子 毛絨掛飾",199,"goth","heart","52557926537","tw-11134207-820le-mmetiqfx2614a5",0,""],
+ ["貓耳針織帽 暗黑系護耳",690,"goth","hat","44704053722","tw-11134207-81zti-mizofnz5sft358",0,"冬季"],
+ ["甜心病棟 枕邊天使色髮夾胸針",385,"soft","heart","29394305852","tw-11134207-820la-mlaalxjpglxkc5",0,""],
+ ["天使花邊十字架 毛絨愛心髮夾",180,"soft","heart","50651848764","tw-11134207-81ztp-mhb92uodbdvu0e",0,""],
+ ["地蕾系 水色兔子毛絨瀏海夾",205,"soft","heart","53650330855","tw-11134207-81ztk-mgekky8y3dai8a",0,""],
+ ["【隨心配】地蕾系材料包",278,"soft","box","26573955131","tw-11134207-7rasf-m57571kaa0ap66",8,""],
+ ["芭蕾風手工藝收納盒",399,"soft","box","46959880263","tw-11134207-820lh-mnre33qpm13ace",0,""],
+ ["透明情緒貼紙 入眠劑標籤",258,"emo","sticker","28931874525","tw-11134207-7rbk8-m84szeo0003p35",6,""],
+ ["情緒拼貼貼紙本套組",60,"emo","sticker","41930072509","tw-11134207-820lh-mn2iheqofo5d7f",1,""],
+ ["醫療系分格藥盒 粉藍設計",169,"emo","pill","54251379715","tw-11134207-820lg-mm4c5oi8rp4x93",0,""],
+ ["100 顆透明膠囊空殼 情書膠囊",399,"emo","pill","54121430037","tw-11134201-820l6-mvdxrysbmwav9f",0,"新上架"]
+].map(a=>({n:a[0],p:a[1],c:a[2],k:a[3],id:a[4],img:a[5],sold:a[6],tag:a[7]}));
+
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const catOf=id=>CATS.find(c=>c.id===id)||CATS[1];
+const S='stroke="#2a1f2e" stroke-width="5" stroke-linejoin="round"';
+const ICON={
+ pill:c=>`<g transform="rotate(-35 100 100)"><rect x="40" y="76" width="120" height="48" rx="24" fill="#fff" ${S}/><path d="M100 76h36a24 24 0 0 1 0 48h-36z" fill="${c}" ${S}/><rect x="54" y="86" width="28" height="7" rx="3.5" fill="#fff" opacity=".9"/></g>`,
+ bag:c=>`<path d="M58 40h84v90c0 20-16 32-36 32h-12c-20 0-36-12-36-32z" fill="#ffd6e6" ${S}/><path d="M60 92h80v38c0 18-14 30-34 30h-12c-20 0-34-12-34-30z" fill="#e0245e"/><rect x="72" y="54" width="56" height="28" rx="5" fill="#fff" ${S}/><path d="M100 162v26" stroke="#2a1f2e" stroke-width="8" stroke-linecap="round"/>`,
+ drip:c=>`<path d="M58 40h84v90c0 20-16 32-36 32h-12c-20 0-36-12-36-32z" fill="#e8f7fd" ${S}/><path d="M60 100h80v30c0 18-14 30-34 30h-12c-20 0-34-12-34-30z" fill="${c}"/><path d="M92 62h16M100 54v16" stroke="#e0245e" stroke-width="6" stroke-linecap="round"/><path d="M100 162v26" stroke="#2a1f2e" stroke-width="8" stroke-linecap="round"/>`,
+ heart:c=>`<path d="M100 166C36 120 42 58 82 58c10 0 16 6 18 12 2-6 8-12 18-12 40 0 46 62-18 108z" fill="${c}" ${S}/><path d="M70 80c-8 4-12 14-10 22" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none"/><rect x="66" y="104" width="68" height="16" rx="4" fill="#fff" ${S} transform="rotate(-15 100 112)"/>`,
+ hat:c=>`<path d="M40 140c0-50 26-80 60-80s60 30 60 80z" fill="${c}" ${S}/><path d="M50 82l6-40 26 24M150 82l-6-40-26 24" fill="${c}" ${S}/><rect x="34" y="132" width="132" height="22" rx="11" fill="#fff" ${S}/>`,
+ sticker:c=>`<path d="M48 44h104v80l-32 32H48z" fill="#fff" ${S}/><path d="M152 124h-32v32z" fill="${c}" ${S}/><path d="M100 72v40M80 92h40" stroke="#e0245e" stroke-width="12" stroke-linecap="round"/>`,
+ mask:c=>`<path d="M60 80c0-24 80-24 80 0v40c0 22-80 22-80 0z" fill="${c}" ${S}/><path d="M60 92H34M140 92h26" stroke="#2a1f2e" stroke-width="5"/><path d="M100 140v40" stroke="#2a1f2e" stroke-width="8" stroke-linecap="round"/>`,
+ box:c=>`<rect x="44" y="76" width="112" height="86" rx="8" fill="${c}" ${S}/><rect x="36" y="62" width="128" height="26" rx="6" fill="#fff" ${S}/><path d="M100 62v100" stroke="#e0245e" stroke-width="10"/><path d="M100 60c-10-24-36-22-30-6 4 8 20 8 30 6 10 2 26 2 30-6 6-16-20-18-30 6z" fill="#e0245e" ${S}/>`
+};
+const art=(k,cat)=>{const c=catOf(cat);const fg=c.id==="goth"?"#3b2f42":c.c;const bg=c.id==="goth"?"#d6cbe0":"#ffeef5";return `<svg viewBox="0 0 200 200" role="img" aria-label=""><rect width="200" height="200" fill="${bg}"/>${(ICON[k]||ICON.heart)(fg)}</svg>`};
+const url=id=>"https://shopee.tw/product/199600586/"+id;
+
+const grid=document.getElementById("grid"),q=document.getElementById("q"),tabs=document.getElementById("tabs"),count=document.getElementById("count");
+let cur="all";
+tabs.innerHTML=CATS.map(c=>`<button class="tab" id="tab-${c.id}" data-c="${c.id}" aria-pressed="${c.id===cur}">${esc(c.n)}</button>`).join("");
+function render(){
+  const t=q.value.trim().toLowerCase();
+  const list=P.filter(p=>(cur==="all"||p.c===cur)&&(!t||p.n.toLowerCase().includes(t)));
+  count.textContent=`共 ${list.length} 件`;
+  grid.innerHTML=list.length?list.map((p,i)=>`<article class="card"><div class="ph" data-i="${P.indexOf(p)}">${art(p.k,p.c)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}</div><div class="bd"><span class="meta">${esc(catOf(p.c).n)}${p.sold?` ・ 已售 ${p.sold}`:""}</span><h3>${esc(p.n)}</h3><div class="row"><span class="price"><small>NT$</small>${p.p}</span><a class="btn" href="${url(p.id)}" target="_blank" rel="noopener">前往下單</a></div></div></article>`).join(""):`<div class="empty">找不到符合的商品，換個關鍵字試試。</div>`;
+  grid.querySelectorAll(".ph").forEach(ph=>{const p=P[+ph.dataset.i];const im=new Image();im.alt=p.n;im.loading="lazy";im.referrerPolicy="no-referrer";im.onload=()=>{const s=ph.querySelector("svg");if(s)s.replaceWith(im)};im.src=IMG+p.img});
+  tabs.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cur));
+}
+function pick(c){cur=c;render()}
+tabs.addEventListener("click",e=>{const b=e.target.closest(".tab");if(b)pick(b.dataset.c)});
+q.addEventListener("input",render);
+document.getElementById("wardgrid").innerHTML=CATS.slice(1).map(c=>`<button class="ward" id="ward-${c.id}" data-c="${c.id}"><i style="background:${c.c}"></i><b>${esc(c.n)}</b><span>${esc(c.d)} ・ ${P.filter(p=>p.c===c.id).length} 件</span></button>`).join("");
+document.getElementById("wardgrid").addEventListener("click",e=>{const b=e.target.closest(".ward");if(b){pick(b.dataset.c);document.getElementById("shop").scrollIntoView()}});
+const top=P.filter(p=>p.sold>0).sort((a,b)=>b.sold-a.sold).slice(0,5);const max=top[0].sold;
+document.getElementById("bars").innerHTML=top.map(p=>`<div class="bar"><span>${esc(p.n.slice(0,7))}</span><div><i style="width:${p.sold/max*100}%"></i></div><em>${p.sold} 件</em></div>`).join("");
+render();
+}
+</script>
+</body>
+</html>
