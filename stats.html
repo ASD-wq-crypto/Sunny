@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>病嬌研究室｜官網流量來源</title>
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;background:#fff5f9;color:#2a1f2e}
+main{max-width:560px;margin:0 auto;padding:28px 18px 40px}
+h1{font-size:22px;margin:0 0 4px}
+p.sub{margin:0 0 20px;color:#7a6880;font-size:14px}
+table{width:100%;border-collapse:collapse;background:#fff;border:2px solid #2a1f2e;border-radius:12px;overflow:hidden}
+th,td{padding:12px 10px;text-align:right;border-bottom:1px solid #f0dbe5;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+thead th{background:#ffd6e6;font-size:14px}
+tbody tr:last-child td{border-bottom:0;font-weight:700;background:#e8f7fd}
+td.n{font-size:18px}
+.note{margin-top:16px;font-size:13px;color:#7a6880;line-height:1.6}
+button{margin-top:14px;padding:10px 16px;border:2px solid #2a1f2e;border-radius:999px;background:#e0245e;color:#fff;font-weight:700;font-size:14px;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+<h1>💊 官網流量來源</h1>
+<p class="sub">從開始統計到現在的累計次數</p>
+<table>
+<thead><tr><th>從哪裡來</th><th>進官網</th><th>點 7-11 下單</th><th>點去蝦皮</th></tr></thead>
+<tbody id="rows"><tr><td colspan="4">讀取中…</td></tr></tbody>
+</table>
+<button id="re" type="button">重新整理</button>
+<p class="note">「進官網」同一個人同一次瀏覽只算一次。「點 7-11 下單」「點去蝦皮」是按了按鈕的次數，不等於真的下單。<br>IG 個人檔案請放 <b>…/Sunny/?from=ig</b>，脆放 <b>…/Sunny/?from=threads</b>；直接打網址或從別處來的算「其他」。</p>
+</main>
+<script>
+var NS="bingjiao-sunny",API="https://abacus.jasoncameron.dev/get/"+NS+"/";
+var SRC=[["ig","IG"],["threads","脆 Threads"],["shopee","蝦皮"],["other","其他"]],KIND=["visit","go711","goshopee"];
+function get(k){return fetch(API+k).then(function(r){return r.ok?r.json():{value:0}}).then(function(j){return j.value||0}).catch(function(){return null})}
+function load(){
+  var rows=document.getElementById("rows");
+  var jobs=[];SRC.forEach(function(s){KIND.forEach(function(k){jobs.push(get(k+"-"+s[0]))})});
+  Promise.all(jobs).then(function(v){
+    var tot=[0,0,0],err=false,h="";
+    SRC.forEach(function(s,i){
+      h+="<tr><td>"+s[1]+"</td>";
+      KIND.forEach(function(k,j){var x=v[i*3+j];if(x===null){err=true;x="?"}else tot[j]+=x;h+='<td class="n">'+x+"</td>"});
+      h+="</tr>";
+    });
+    if(err)h+='<tr><td colspan="4">有些數字讀不到，等一下再按重新整理。</td></tr>';
+    h+="<tr><td>合計</td>"+tot.map(function(x){return '<td class="n">'+x+"</td>"}).join("")+"</tr>";
+    rows.innerHTML=h;
+  });
+}
+document.getElementById("re").onclick=load;load();
+</script>
+</body>
+</html>
