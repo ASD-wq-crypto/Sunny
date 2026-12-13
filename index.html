@@ -240,6 +240,7 @@ const CATS=[
  {id:"bags",n:"痛包背包",d:"痛包、斜挎包、雙肩包",c:"#9b7fd0"}
 ];
 const P=[
+ ["【預購】雙骷髏十字架露肩T 黑/白 S～2XL",499,"goth","heart","","tee-skull.jpg",0,"預購新品",1],
  ["天使粉熊斜挎包 病院系痛包",435,"bags","bag","43854347599","tw-11134207-7rbka-maxjb3s72gza4b",0,"痛包",1],
  ["五角星小熊斜挎包 甜酷次文化",599,"bags","bag","29328954974","tw-11134207-7rbk3-m752c6g2wj0f08",0,"痛包",1],
  ["地雷系蕾絲貓耳雙肩包",518,"bags","bag","28626982691","tw-11134207-7rbk3-m6ilp2ilxm1w19",0,"",1],
@@ -303,7 +304,7 @@ function render(){
   const cardHTML=p=>`<article class="card"><div class="ph" data-i="${P.indexOf(p)}">${art(p.k,p.c)}${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}</div><div class="bd"><span class="meta">${esc(catOf(p.c).n)}${p.sold?` ・ 已售 ${p.sold}`:""}</span><h3>${esc(p.n)}</h3><div class="row"><span class="price"><small>NT$</small>${p.p}</span><a class="btn${p.m?"":" ghost"}" href="${url(p)}" target="_blank" rel="noopener">${p.m?"官網下單":"蝦皮購買"}</a></div></div></article>`;
   const a=list.filter(p=>p.m),b=list.filter(p=>!p.m);
   grid.innerHTML=list.length?(a.length?`<div class="sec sec-my"><b>官網商品・7-ELEVEN 取貨付款</b><span>每單送藥丸小物・滿 NT$199 免運・滿 NT$399 再送封口貼</span></div>${a.map(cardHTML).join("")}`:"")+(b.length?`<div class="sec sec-sp"><b>更多商品在蝦皮</b><span>按「蝦皮購買」到蝦皮結帳，可用 IG 專屬優惠碼 LULUIG10</span></div>${b.map(cardHTML).join("")}`:""):`<div class="empty">找不到符合的商品，換個關鍵字試試。</div>`;
-  grid.querySelectorAll(".ph").forEach(ph=>{const p=P[+ph.dataset.i];const im=new Image();im.alt=p.n;im.decoding="async";im.referrerPolicy="no-referrer";im.onload=()=>{const s=ph.querySelector("svg");if(s)s.replaceWith(im)};im.src=IMG+p.img});
+  grid.querySelectorAll(".ph").forEach(ph=>{const p=P[+ph.dataset.i];const im=new Image();im.alt=p.n;im.decoding="async";im.referrerPolicy="no-referrer";im.onload=()=>{const s=ph.querySelector("svg");if(s)s.replaceWith(im)};im.src=p.img.includes(".")?p.img:IMG+p.img});
   tabs.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c===cur));
 }
 function pick(c){cur=c;render()}
